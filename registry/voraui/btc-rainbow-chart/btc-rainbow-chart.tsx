@@ -111,6 +111,8 @@ export function BtcRainbowChart({ data, className }: BtcRainbowChartProps) {
         layout: {
           background: { type: lwc.ColorType.Solid, color: "rgba(0,0,0,0)" },
           textColor,
+          // The library's license then asks for a TradingView credit with a link elsewhere in the app.
+          attributionLogo: false,
         },
         grid: {
           vertLines: { color: gridColor },
