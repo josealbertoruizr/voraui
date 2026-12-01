@@ -6,6 +6,7 @@ import { BtcRainbowChartSkeleton } from "./components/skeleton";
 import type { IChartApi, ISeriesApi, Time, UTCTimestamp } from "lightweight-charts";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { getChartOptions } from "./lib/chart-options";
 import { RainbowBandsPrimitive, DEFAULT_RAINBOW_BANDS } from "./lib/rainbow-bands";
 import { createRainbowTooltip, compactUsdTick, type RainbowTooltip } from "./lib/rainbow-tooltip";
 import { useBtcHistory, type RainbowPoint } from "./hooks/use-btc-history";
@@ -100,59 +101,13 @@ export function BtcRainbowChart({ data, className }: BtcRainbowChartProps) {
       if (disposed) return;
 
       const isDark = resolvedTheme === "dark";
-      const textColor = isDark ? "#9CA3AF" : "#52525b";
-      const gridColor = isDark ? "rgba(148,163,184,0.10)" : "rgba(0,0,0,0.05)";
-      const lineColor = isDark ? "#fafafa" : "#111111";
-
-      const chart = lwc.createChart(container, {
-        width: container.clientWidth,
-        height: container.clientHeight,
-        autoSize: false,
-        layout: {
-          background: { type: lwc.ColorType.Solid, color: "rgba(0,0,0,0)" },
-          textColor,
-          // The library's license then asks for a TradingView credit with a link elsewhere in the app.
-          attributionLogo: false,
-        },
-        grid: {
-          vertLines: { color: gridColor },
-          horzLines: { color: gridColor },
-        },
-        rightPriceScale: {
-          mode: lwc.PriceScaleMode.Logarithmic,
-          borderVisible: false,
-          // Default scaleMargins (top 20% / bottom 10%) add ~3 empty decades in log
-          // space, pushing the top edge label to a nonsense price ("$280M") and, on
-          // narrow panes, collapsing the tick marks entirely (blank scale on mobile).
-          scaleMargins: { top: 0.05, bottom: 0.05 },
-        },
-        timeScale: {
-          borderVisible: false,
-          timeVisible: false,
-          secondsVisible: false,
-          rightOffset: 2,
-          barSpacing: 4,
-          fixLeftEdge: true,
-          fixRightEdge: true,
-          lockVisibleTimeRangeOnResize: true,
-        },
-        crosshair: { mode: 0 },
-        handleScroll: {
-          mouseWheel: true,
-          pressedMouseMove: true,
-          horzTouchDrag: true,
-          vertTouchDrag: false,
-        },
-        handleScale: {
-          mouseWheel: true,
-          pinch: true,
-          axisPressedMouseMove: false,
-          axisDoubleClickReset: true,
-        },
-      });
+      const chart = lwc.createChart(
+        container,
+        getChartOptions(isDark, container.clientWidth, container.clientHeight),
+      );
 
       const lineSeries = chart.addSeries(lwc.LineSeries, {
-        color: lineColor,
+        color: isDark ? "#fafafa" : "#111111",
         lineWidth: 2,
         priceLineVisible: false,
         lastValueVisible: false,

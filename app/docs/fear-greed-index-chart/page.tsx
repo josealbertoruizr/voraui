@@ -163,7 +163,8 @@ export default function Page() {
             Lightweight Charts
           </a>{" "}
           by TradingView with its logo turned off. Its license asks for that credit in return, so
-          keep a link to tradingview.com somewhere in your app.
+          show the attribution notice from the library&apos;s NOTICE file and a link to
+          tradingview.com somewhere in your app.
         </p>
       </section>
     </main>
