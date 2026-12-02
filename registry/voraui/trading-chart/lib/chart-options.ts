@@ -22,6 +22,8 @@ export function getThemeOptions(resolvedTheme: string | undefined): DeepPartial<
       // "solid" = ColorType.Solid; importing the enum would eagerly bundle the library.
       background: { type: "solid" as ColorType.Solid, color: "rgba(0,0,0,0)" },
       textColor: isDark ? "#9CA3AF" : "#374151",
+      // The library's license then asks for its attribution notice and a tradingview.com link in the app.
+      attributionLogo: false,
     },
     grid: {
       vertLines: { color: gridColor },

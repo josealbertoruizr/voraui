@@ -118,6 +118,11 @@
           "target": "components/voraui/btc-rainbow-chart/hooks/use-btc-history.ts"
         },
         {
+          "path": "registry/voraui/btc-rainbow-chart/lib/chart-options.ts",
+          "type": "registry:lib",
+          "target": "components/voraui/btc-rainbow-chart/lib/chart-options.ts"
+        },
+        {
           "path": "registry/voraui/btc-rainbow-chart/lib/rainbow-bands.ts",
           "type": "registry:lib",
           "target": "components/voraui/btc-rainbow-chart/lib/rainbow-bands.ts"

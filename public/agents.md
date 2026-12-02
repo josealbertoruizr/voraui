@@ -323,6 +323,10 @@ import { AltseasonGaugeSkeleton } from "@/components/voraui/altseason-gauge";
 - `TradingChart`, `BtcRainbowChart` and `FearGreedIndexChart` render with
   `lightweight-charts`; give them stable visible dimensions and avoid placing
   them in initially hidden zero-width containers.
+- Those three charts hide the TradingView attribution logo
+  (`attributionLogo: false`). The `lightweight-charts` license asks for that
+  credit in return, so show the attribution notice from the library's NOTICE
+  file and a link to https://www.tradingview.com somewhere in the app.
 - Dark mode for chart canvases follows `next-themes`. Without a provider, chart
   canvases render in their light theme.
 - `TradeSignal.ts` times use epoch milliseconds; `OhlcvCandle.time`,
